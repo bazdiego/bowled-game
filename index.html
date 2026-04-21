@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bowled - IPL 2026 Guess Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="title-wrap">
+      <div class="brand-logo" aria-label="Bowled cricket logo">
+        <span class="logo-ball" aria-hidden="true"></span>
+        <h1>Bowled</h1>
+        <span class="logo-swoosh" aria-hidden="true"></span>
+      </div>
+      <p>Cricket-style name guessing game</p>
+    </header>
+
+    <section class="status-bar" aria-live="polite">
+      <div class="score-card">
+        <span>Score</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="attempt-card">
+        <span>Wrong Guesses Left</span>
+        <strong id="attempts">6</strong>
+      </div>
+    </section>
+
+    <section class="ground">
+      <div id="pitch" class="pitch state-idle" aria-label="Cricket visual state">
+        <div class="wicket-set" aria-hidden="true">
+          <div class="bail bail-left"></div>
+          <div class="bail bail-right"></div>
+          <div class="wicket wicket-left"></div>
+          <div class="wicket wicket-mid"></div>
+          <div class="wicket wicket-right"></div>
+        </div>
+        <div class="ball" aria-hidden="true"></div>
+      </div>
+      <p id="statusMessage">Press Play to start your first round.</p>
+      <p id="hintText" class="hint-text hidden">Hint: </p>
+    </section>
+
+    <section class="word-panel">
+      <p id="maskedWord" class="masked-word">_ _ _ _ _</p>
+      <p id="answerReveal" class="answer-reveal hidden"></p>
+    </section>
+
+    <section class="controls">
+      <button id="playBtn" type="button">Play</button>
+      <button id="hintBtn" type="button" disabled>Use Hint</button>
+    </section>
+
+    <section class="keys-wrap">
+      <h2>Choose a letter</h2>
+      <div id="alphabetGrid" class="alphabet-grid" role="group" aria-label="Alphabet letters"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
